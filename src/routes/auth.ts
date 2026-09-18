@@ -139,8 +139,6 @@ authRouter.post('/register', async (req, res) => {
         })
     }
 
-    deleteVerifyCode.run(email)
-
     try {
         const newUser: User = {
             id: uuidv4(),
@@ -151,6 +149,7 @@ authRouter.post('/register', async (req, res) => {
         }
 
         addUser.run(newUser.id, email, newUser.password, nickname, newUser.token_invalid_before)
+        deleteVerifyCode.run(email)
 
         try {
             // jwt签名

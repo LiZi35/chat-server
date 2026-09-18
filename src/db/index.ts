@@ -1,7 +1,15 @@
 import Database, { type Database as DatabaseType, type Statement } from 'better-sqlite3'
+import { DB_PATH } from '../config/env.js'
 
-const db: DatabaseType = new Database('data.db')
+const db: DatabaseType = new Database(DB_PATH)
 db.pragma('journal_mode = WAL')
+
+process.on('SIGINT', () => {
+    db.close()
+})
+process.on('SIGTERM', () => {
+    db.close()
+})
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS users(

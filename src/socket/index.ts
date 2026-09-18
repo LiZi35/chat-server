@@ -42,7 +42,7 @@ export function setupSocket(io: Server) {
                     const res = {
                         status: 200,
                         message: '新消息',
-                        newMessages: getAMessage.get(getLastMessageIdNumber()),
+                        newMessage: getAMessage.get(getLastMessageIdNumber()),
                     }
                     io.emit('newMessage', res)
                 } else {

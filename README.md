@@ -28,11 +28,17 @@ PORT='3000'
 JWT_SECRET='abcdefg123456'
 # CORS源,填写前端运行的地址
 CORS_ORIGIN='https://example.com'
+# 配置反代层数，默认为0(未配置反代)
+TRUST_PROXY=0
+# 数据库的保存目录，默认为项目根目录/data.db
+DB_PATH=''
 
 # 邮箱的服务器地址，例如：smtp.163.com
 MAIL_HOST='smtp.163.com'
 # 邮箱地址的端口，一般为465
 MAIL_PORT=465
+# 启用隐式TLS，启用后一般需要将端口设为465，填入的值只能为true或false
+MAIL_SECURE=true
 # 邮箱的名称，例如example@example.com
 MAIL_USER='example@example.com'
 # 邮箱的密码，请从邮箱官网中启用SMTP并获取填写授权码

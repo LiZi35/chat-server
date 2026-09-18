@@ -11,7 +11,7 @@ export function verifyUser(userToken: string | undefined): {
 } {
     if (userToken) {
         try {
-            const decoded = jwt.verify(userToken, SECRET)
+            const decoded = jwt.verify(userToken, SECRET, { algorithms: ['HS256'] })
             // 如果 decoded 是 string，则直接解析；如果是对象，则已经是解析好的 Payload
             const userInfo = typeof decoded === 'string' ? JSON.parse(decoded) : decoded
 
