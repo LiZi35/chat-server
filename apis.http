@@ -1,11 +1,11 @@
 ### 登录账号
-# @no-cookie-jar
+
 POST http://localhost:3000/login
 Content-Type: application/json
 
 {
-  "email": "thelizi35@163.com",
-  "password": "aaa"
+  "email": "aaa@a.com",
+  "password": "aaaaaaaa"
 }
 
 ### 注册账号
@@ -38,3 +38,18 @@ Content-Type: application/json
   "verifyCode": "230014",
   "newPassword": "aaa"
 }
+
+### 上传头像
+POST http://127.0.0.1:3000/setAvater
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="avatar"; filename="avatar.jpg"
+Content-Type: image/jpeg
+
+< ./icon.jpg
+--boundary--
+
+### 查看头像
+GET http://127.0.0.1:3000/avatar/aaa@a.com
+

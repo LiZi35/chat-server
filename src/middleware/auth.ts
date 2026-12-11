@@ -3,12 +3,18 @@ import { SECRET } from '../config/env.js'
 import { findUser } from '../db/index.js'
 import type { User } from '../types/index.js'
 
-/** 验证用户 */
-export function verifyUser(userToken: string | undefined): {
-    verified: boolean
+interface TrueUser {
+    verified: true
     message: string
-    user?: { id: string; email: string; nickname: string }
-} {
+    user: { id: string; email: string; nickname: string }
+}
+interface FalseUser {
+    verified: false
+    message: string
+}
+
+/** 验证用户 */
+export function verifyUser(userToken: string | undefined): TrueUser | FalseUser {
     if (userToken) {
         try {
             const decoded = jwt.verify(userToken, SECRET, { algorithms: ['HS256'] })

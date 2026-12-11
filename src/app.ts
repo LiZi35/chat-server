@@ -5,9 +5,15 @@ import { rateLimit } from 'express-rate-limit'
 import { Server } from 'socket.io'
 import { createServer } from 'node:http'
 import cors from 'cors'
-import { PORT, CORS_ORIGIN, RUN_ENV, TRUST_PROXY } from './config/env.js'
+import { PORT, CORS_ORIGIN, RUN_ENV, TRUST_PROXY, AVATAR_DIR } from './config/env.js'
 import authRouter from './routes/auth.js'
 import { setupSocket } from './socket/index.js'
+import avatarRouter from './routes/avatar.js'
+import fs from 'node:fs'
+
+if (!fs.existsSync(AVATAR_DIR)) {
+    fs.mkdirSync(AVATAR_DIR, { recursive: true })
+}
 
 const app = express()
 const server = createServer(app)
@@ -47,6 +53,7 @@ app.use(cors({ origin: CORS_ORIGIN, credentials: true }))
 app.use(cookieParser())
 
 app.use(authRouter)
+app.use(avatarRouter)
 
 app.use((req, res, next) => {
     res.status(404).json({

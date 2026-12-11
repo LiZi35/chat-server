@@ -17,6 +17,7 @@ db.exec(`
         email TEXT UNIQUE,
         password TEXT,
         nickname TEXT,
+        avatarId TEXT,
         token_invalid_before INTEGER
     );
     CREATE TABLE IF NOT EXISTS messages(
@@ -51,8 +52,14 @@ export const addUser: Statement = db.prepare(`
 `)
 /** .get(email) */
 export const findUser: Statement = db.prepare(`
-    SELECT id,email,password,nickname,token_invalid_before FROM users
+    SELECT id,email,password,nickname,avatarId,token_invalid_before FROM users
     WHERE email = ?;
+`)
+
+/** .get(id) */
+export const findUserById: Statement = db.prepare(`
+    SELECT id,email,password,nickname,avatarId,token_invalid_before FROM users
+    WHERE id = ?;
 `)
 
 /** .run(email,type,code,getTime) */
@@ -108,6 +115,12 @@ export function getLastMessageIdNumber() {
 export const updateVerifyCodeFail: Statement = db.prepare(`
     UPDATE verifyCode
     SET failed = ?
+    WHERE email = ?
+`)
+/** .run(avatarId,email) */
+export const setAvatarId: Statement = db.prepare(`
+    UPDATE users
+    SET avatarId = ?
     WHERE email = ?
 `)
 

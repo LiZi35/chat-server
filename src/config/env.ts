@@ -36,3 +36,11 @@ export const MAIL_PORT = Number(process.env.MAIL_PORT)
 export const MAIL_USER = process.env.MAIL_USER
 export const MAIL_PASS = process.env.MAIL_PASS
 export const MAIL_SECURE = process.env.MAIL_SECURE === 'true'
+
+export const AVATAR_DIR =
+    process.env.AVATAR_DIR ||
+    path.join(
+        path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url)))),
+        'storage/',
+        'avatar/'
+    )

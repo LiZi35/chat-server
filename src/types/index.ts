@@ -3,6 +3,7 @@ export interface User {
     email: string
     password: string
     nickname: string
+    avatarId: string | null
     token_invalid_before: number
 }
 export interface Message {
